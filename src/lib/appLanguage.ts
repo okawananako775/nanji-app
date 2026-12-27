@@ -22,6 +22,37 @@ export function readStoredLanguage(): AppLanguage | null {
   return null;
 }
 
-export function getInitialLanguage(): AppLanguage {
+export function getPreferredLanguage(): AppLanguage {
   return readStoredLanguage() ?? detectBrowserLanguage();
+}
+
+export function isJapanesePath(pathname = typeof window !== "undefined" ? window.location.pathname : "/"): boolean {
+  return pathname === "/ja" || pathname === "/ja/" || pathname.startsWith("/ja/");
+}
+
+export function getHomePath(language: AppLanguage): "/" | "/ja" {
+  return language === "ja" ? "/ja" : "/";
+}
+
+export function getInitialLanguage(): AppLanguage {
+  if (typeof window !== "undefined" && isJapanesePath()) return "ja";
+  return getPreferredLanguage();
+}
+
+export function syncLanguageUrlBeforeRender(): boolean {
+  if (typeof window === "undefined") return false;
+
+  const { pathname, search, hash } = window.location;
+
+  if (pathname === "/ja/") {
+    window.location.replace(`/ja${search}${hash}`);
+    return true;
+  }
+
+  if (pathname === "/" && getPreferredLanguage() === "ja") {
+    window.location.replace(`/ja${search}${hash}`);
+    return true;
+  }
+
+  return false;
 }

@@ -13,6 +13,7 @@ import { useStore } from "../../store/StoreContext";
 import { selectDisplayCities, selectHomeCity } from "../../store/selectors";
 import type { City } from "../../store/types";
 import { canAutoShowSurvey } from "../../lib/surveyEligibility";
+import { getHomePath } from "../../lib/appLanguage";
 import { ContextualGuide } from "./ContextualGuide";
 import { SettingsModal } from "../settings/SettingsModal";
 import { HomeCityModal } from "../settings/HomeCityModal";
@@ -169,9 +170,9 @@ export function HomePage() {
     const routeState = location.state as HomeLocationState | null;
     if (routeState?.openSettings) {
       setSettingsOpen(true);
-      navigate("/", { replace: true, state: null });
+      navigate(getHomePath(state.settings.language), { replace: true, state: null });
     }
-  }, [location.state, navigate]);
+  }, [location.state, navigate, state.settings.language]);
 
   const blockingUiOpen =
     settingsOpen ||

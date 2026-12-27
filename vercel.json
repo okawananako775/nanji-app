@@ -1,5 +1,24 @@
 {
-  "rewrites": [{ "source": "/((?!api/).*)", "destination": "/index.html" }],
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": "nanji-app.vercel.app" }],
+      "destination": "https://nanji.nanaco.xyz/",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "nanji-app.vercel.app" }],
+      "destination": "https://nanji.nanaco.xyz/:path*",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    { "source": "/ja", "destination": "/ja/index.html" },
+    { "source": "/ja/:path*", "destination": "/ja/index.html" },
+    { "source": "/((?!api/).*)", "destination": "/index.html" }
+  ],
   "headers": [
     {
       "source": "/((?!api/).*)",
