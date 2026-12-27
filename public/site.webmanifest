@@ -1,7 +1,7 @@
 {
   "name": "nanji?",
   "short_name": "nanji?",
-  "description": "Compare world time zones on a visual timeline. See what time it is in multiple cities at once.",
+  "description": "Compare time zones for up to 10 cities on one visual timeline. Convert multiple meeting times at once and copy them in one tap. Free, no sign-up.",
   "lang": "en",
   "start_url": "/",
   "scope": "/",

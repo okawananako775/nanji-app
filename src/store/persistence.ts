@@ -1,5 +1,6 @@
 import type { AppState, SurveyStatus } from "./types";
 import { createInitialState } from "./initialState";
+import { getInitialLanguage } from "../lib/appLanguage";
 
 const STORAGE_KEY = "nanji_v2";
 
@@ -34,7 +35,7 @@ function normalizeLoadedState(parsed: AppState): AppState {
   const settings = {
     ...createInitialState().settings,
     ...parsed.settings,
-    language: (parsed.settings?.language === "ja" ? "ja" : "en") as "ja" | "en",
+    language: getInitialLanguage(),
     onboardingCompleted: parsed.settings?.onboardingCompleted ?? true,
     tourCompleted: parsed.settings?.tourCompleted ?? true,
     contextualGuideStep: (parsed.settings?.contextualGuideStep ?? 4) as 0 | 1 | 2 | 3 | 4,
